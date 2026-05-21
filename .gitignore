@@ -1,0 +1,37 @@
+# ── macOS ───────────────────────────────────────────────────
+# Finder metadata, created whenever a folder is opened in Finder.
+.DS_Store
+
+# ── Go build artifacts ──────────────────────────────────────
+# `go build` names the server binary after the module: "radiostation".
+# The leading slash anchors it to the repo root, so a similarly named
+# file in a subfolder wouldn't be ignored by mistake.
+/radiostation
+
+# Compiled objects, test binaries, and coverage output.
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Go workspace files (local multi-module development).
+go.work
+go.work.sum
+
+# ── Audio library ───────────────────────────────────────────
+# station.go scans audio/ for .mp3 files at startup. Tracks are large
+# private media (~37 MB here) and don't belong in version control.
+# Ignore everything in audio/ EXCEPT the README, so the directory
+# still exists on a fresh clone and stays self-documenting.
+#
+# This must be "audio/*", not "audio/": Git can't re-include a file
+# once its parent directory itself is excluded.
+audio/*
+!audio/README.md
+
+# ── Editor / IDE ────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Radio Station · Admin</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/admin.css" />
+  </head>
+  <body>
+    <main class="admin">
+      <header>
+        <span class="dot" id="dot"></span>
+        <h1>On Air · Admin</h1>
+      </header>
+
+      <section class="now-playing">
+        <div class="title" id="title">…</div>
+        <div class="artist" id="artist"></div>
+
+        <div class="times">
+          <span id="position">0:00</span>
+          <span id="duration">0:00</span>
+        </div>
+        <div class="progress">
+          <div class="progress-fill" id="progress"></div>
+        </div>
+      </section>
+
+      <section class="transport">
+        <button class="ghost" id="btn-prev" title="Previous track">◀◀</button>
+        <button class="ghost" id="btn-restart" title="Restart current track">↻</button>
+        <button class="primary" id="btn-next" title="Skip to next track">▶▶</button>
+      </section>
+
+      <section class="options">
+        <label class="check-row">
+          <input type="checkbox" id="repeat-playlist" checked />
+          <span>
+            <strong>Repeat playlist</strong>
+            <small>When enabled, the last track loops back to the first.</small>
+          </span>
+        </label>
+      </section>
+
+      <section class="meta">
+        <dl class="status">
+          <div><dt>status</dt><dd id="status">disconnected</dd></div>
+          <div><dt>listeners</dt><dd id="listeners">—</dd></div>
+        </dl>
+      </section>
+
+      <section class="playlist">
+        <h2>Playlist</h2>
+        <ol id="playlist-list">
+          <!-- populated by JS -->
+        </ol>
+      </section>
+
+      <p class="caveat">
+        This panel is <strong>unauthenticated</strong>. Anyone reaching
+        this URL can control the broadcast. See
+        <code>docs/07-admin-controls.md</code> for how to add a token.
+      </p>
+    </main>
+
+    <script src="/admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Radio Station</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <span class="dot" id="dot"></span>
+        <h1>On Air</h1>
+      </header>
+
+      <section class="now-playing">
+        <div class="title" id="title">Connecting…</div>
+        <div class="artist" id="artist"></div>
+
+        <div class="times">
+          <span id="position">0:00</span>
+          <span id="duration">0:00</span>
+        </div>
+        <div class="progress">
+          <div class="progress-fill" id="progress"></div>
+        </div>
+      </section>
+
+      <section class="controls">
+        <button id="play">Tune in</button>
+        <dl class="status">
+          <div><dt>status</dt><dd id="status">disconnected</dd></div>
+          <div><dt>listeners</dt><dd id="listeners">—</dd></div>
+        </dl>
+      </section>
+    </main>
+
+    <!--
+      The audio source is /stream — a NEVER-ENDING audio/mpeg response.
+      The browser treats it like an internet radio stream: no scrub bar,
+      no end, no way to seek. preload="none" prevents the browser from
+      hitting /stream before the user clicks Tune In (autoplay-friendly).
+    -->
+    <audio id="audio" preload="none"></audio>
+    <script src="/app.js"></script>
+  </body>
+</html>
